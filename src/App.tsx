@@ -11,7 +11,7 @@ import type {
   RecentTracksData,
 } from "./types/indexs";
 import { experiencesData, fallbackRecentTracks, personalInfo, projectsData } from "./data/info";
-import DitherBackground from "./components/effects/DitherBackground";
+import StringsBackground from "./components/effects/StringsBackground";
 import MeWindow from "./components/windows/MeWindow";
 import ExperienceWindow from "./components/windows/ExperienceWindow";
 import ProjectsWindow from "./components/windows/ProjectsWindow";
@@ -585,7 +585,7 @@ function App() {
 
   return (
     <div className={`app-root theme-${theme}`}>
-      <DitherBackground />
+      <StringsBackground />
 
       <main className="app-content">
         <div className="workspace-shell">

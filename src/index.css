@@ -28,7 +28,6 @@ input {
   --muted: #9ca3af;
   --accent: #f3f4f6;
   --accent-foreground: #090909;
-  --dither-dot: rgba(255, 255, 255, 0.2);
   --link: #d1d5db;
   --taskbar: rgba(7, 7, 7, 0.92);
   --heat-0: #1f2937;
@@ -49,7 +48,6 @@ input {
   --muted: #4b5563;
   --accent: #0f172a;
   --accent-foreground: #f8fafc;
-  --dither-dot: rgba(17, 24, 39, 0.18);
   --link: #111827;
   --taskbar: rgba(255, 255, 255, 0.9);
   --heat-0: #e5e7eb;
@@ -239,18 +237,25 @@ input {
   }
 }
 
-.dither-bg {
+.strings-bg {
   position: fixed;
-  inset: 0;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* Keep the strings in place as mobile browser controls slide away. */
   z-index: 0;
+  display: block;
   pointer-events: none;
-  background-image:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.08)),
-    radial-gradient(circle at 18% 22%, var(--dither-dot) 0.8px, transparent 1.1px),
-    radial-gradient(circle at 82% 76%, var(--dither-dot) 0.95px, transparent 1.25px),
-    radial-gradient(circle at 40% 45%, rgba(255, 255, 255, 0.07), transparent 55%),
-    radial-gradient(circle at 60% 58%, rgba(0, 0, 0, 0.07), transparent 60%);
-  background-size: auto, 7px 7px, 9px 9px, 100% 100%, 100% 100%;
+}
+
+.theme-light .strings-bg {
+  --strings-alpha: 0.42;
+  background: linear-gradient(180deg, #f8f8f6, #f1f1ee);
+}
+
+.theme-dark .strings-bg {
+  --strings-alpha: 0.4;
+  background: linear-gradient(180deg, #0b0b0b, #060606);
 }
 
 .terminal-window {
