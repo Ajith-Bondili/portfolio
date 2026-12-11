@@ -56,7 +56,7 @@ export default function MusicMini({
       <div className="music-mini-shell">
         {tracks.length > 0 ? (
           <>
-            <p className="music-list-label">last 3 tracks</p>
+            <p className="music-list-label">on repeat</p>
             <div className="music-list" aria-label="Recent songs">
               {tracks.map((track) => {
                 const currentPreviewIndex = track.preview_url ? (previewButtonIndex += 1) : -1;

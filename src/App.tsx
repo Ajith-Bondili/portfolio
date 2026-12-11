@@ -10,7 +10,7 @@ import type {
   LeetCodeData,
   RecentTracksData,
 } from "./types/indexs";
-import { experiencesData, fallbackRecentTracks, personalInfo, projectsData } from "./data/info";
+import { experiencesData, personalInfo, projectsData, staticRecentTracks } from "./data/info";
 import StringsBackground from "./components/effects/StringsBackground";
 import MeWindow from "./components/windows/MeWindow";
 import ExperienceWindow from "./components/windows/ExperienceWindow";
@@ -79,7 +79,7 @@ function App() {
   const [leetCode, setLeetCode] = useState<LeetCodeData | null>(null);
   const [musicPreviewIndex, setMusicPreviewIndex] = useState<number | null>(null);
 
-  const [recentTracks, setRecentTracks] = useState<RecentTracksData | null>(fallbackRecentTracks);
+  const recentTracks: RecentTracksData = staticRecentTracks;
   const [isPreviewPlaying, setIsPreviewPlaying] = useState(false);
   const [currentPreviewUrl, setCurrentPreviewUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -234,26 +234,6 @@ function App() {
     }
 
     void fetchCodingData();
-  }, []);
-
-  useEffect(() => {
-    async function fetchRecentTracks() {
-      try {
-        const response = await fetch("/api/recent-tracks");
-        if (!response.ok || !isJsonResponse(response)) return;
-        const payload = (await response.json()) as RecentTracksData;
-        setRecentTracks(payload);
-      } catch (error) {
-        console.error("recent tracks fetch failed", error);
-      }
-    }
-
-    void fetchRecentTracks();
-    const intervalId = window.setInterval(() => {
-      void fetchRecentTracks();
-    }, 60000);
-
-    return () => window.clearInterval(intervalId);
   }, []);
 
   useEffect(() => {
