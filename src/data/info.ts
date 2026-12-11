@@ -183,43 +183,44 @@ export const projectsData = [
   },
 ];
 
-// Static fallback when Spotify API is unavailable
-export const fallbackRecentTracks = {
+// Songs in the music widget. Hand-picked rather than live: Last.fm's API now needs a
+// paid Pro key and Spotify's image links expire, so the covers are kept in public/music/.
+export const staticRecentTracks = {
   tracks: [
     {
-      id: "fallback-1",
-      name: "Not Like Us",
-      artists: ["Kendrick Lamar"],
-      album: "GNX",
-      album_image: "https://i.scdn.co/image/ab67616d00001e02d2efa1580e44b1574f5549c0",
-      spotify_url: "https://open.spotify.com/track/6AI3ezQ4o3HUoP6Dhudph3",
+      id: "2A5cwtDZpk7RvsPolrF4UL",
+      name: "Excavator",
+      artists: ["Don Toliver"],
+      album: "OCTANE",
+      album_image: "/music/excavator.jpg",
+      spotify_url: "https://open.spotify.com/track/2A5cwtDZpk7RvsPolrF4UL",
       preview_url: null,
       played_at: null,
     },
     {
-      id: "fallback-2",
-      name: "Call Back",
-      artists: ["Metro Boomin", "Don Toliver"],
-      album: "Heroes & Villains",
-      album_image: "https://i.scdn.co/image/ab67616d00001e02c4fee55d7b51479627c31f89",
-      spotify_url: "https://open.spotify.com/track/0qOnSQQF0yzuPWJmSgWDnr",
+      id: "7JXZq0JgG2zTrSOAgY8VMC",
+      name: "Jungle",
+      artists: ["Drake"],
+      album: "If You're Reading This It's Too Late",
+      album_image: "/music/jungle.jpg",
+      spotify_url: "https://open.spotify.com/track/7JXZq0JgG2zTrSOAgY8VMC",
       preview_url: null,
       played_at: null,
     },
     {
-      id: "fallback-3",
-      name: "Sky Walker",
-      artists: ["Miguel", "Travis Scott"],
-      album: "War & Leisure",
-      album_image: "https://i.scdn.co/image/ab67616d00001e0249b3b7e63de066083b343b53",
-      spotify_url: "https://open.spotify.com/track/7xQAfvXzm3AkraOtGPWIZg",
+      id: "1gihuPhrLraKYrJMAEONyc",
+      name: "Feel So Close",
+      artists: ["Calvin Harris"],
+      album: "18 Months",
+      album_image: "/music/feel-so-close.jpg",
+      spotify_url: "https://open.spotify.com/track/1gihuPhrLraKYrJMAEONyc",
       preview_url: null,
       played_at: null,
     },
   ],
   favorite_artist: {
     name: "Drake",
-    image: "https://i.scdn.co/image/ab6761610000e5eb4293385d429161f11f146fb1",
+    image: "/music/drake.jpg",
     url: "https://open.spotify.com/artist/3TVXtAsR1Inumwj472S9r4",
   },
 };
