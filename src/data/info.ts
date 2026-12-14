@@ -91,6 +91,7 @@ export const experiencesData = [
 export const projectsData = [
   {
     title: "arXivisual",
+    demo: "descent" as const,
     hackathon: "TartanHacks",
     hackathonWon: true,
     window: "arXivisual",
@@ -112,6 +113,7 @@ export const projectsData = [
   },
   {
     title: "Assembl3D",
+    demo: "chair" as const,
     hackathon: "CalHacks",
     window: "Assembl3D",
     date: "2025",
@@ -127,6 +129,7 @@ export const projectsData = [
   },
   {
     title: "PrepPal",
+    demo: "interview" as const,
     hackathon: "UofTHacks",
     window: "PrepPal",
     date: "2025",
@@ -142,6 +145,7 @@ export const projectsData = [
   },
   {
     title: "CodeMentor",
+    demo: "binarySearch" as const,
     window: "CodeMentor",
     date: "2025",
     image: "/projects-media/codementors.png",
@@ -154,6 +158,7 @@ export const projectsData = [
   },
   {
     title: "Website Cloner",
+    demo: "clone" as const,
     window: "Website Cloner",
     date: "2025",
     description:
@@ -162,6 +167,7 @@ export const projectsData = [
   },
   {
     title: "Spell-check",
+    demo: "spelling" as const,
     window: "Spell-check",
     date: "2025",
     description:
@@ -169,8 +175,9 @@ export const projectsData = [
     links: [{ name: "GitHub", url: "https://github.com/Ajith-Bondili/Spell-check" }],
   },
   {
-    title: "Stroop Effect Game ",
-    window: "Stroop Effect Game ",
+    title: "Stroop Effect Game",
+    demo: "stroop" as const,
+    window: "Stroop Effect Game",
     date: "2024",
     image: "/projects-media/stroop-effect-game.png.png",
     description:

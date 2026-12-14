@@ -465,6 +465,7 @@ input {
 }
 
 .projects-compact-preview {
+  container-type: inline-size;
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -541,7 +542,19 @@ input {
   letter-spacing: 0.02em;
 }
 
+@container (max-width: 220px) {
+  .projects-compact-preview .list-row .hackathon-pill {
+    display: none;
+  }
+
+  .project-focus-title .hackathon-pill {
+    display: block;
+    margin: 0.15rem 0 0;
+  }
+}
+
 .project-focus-card {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: auto;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1619,4 +1632,120 @@ input {
 ::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--muted), transparent 20%);
   border-radius: 10px;
+}
+
+/* Projects keep the same list navigation on the desktop and a single row on mobile. */
+.project-actions,
+.project-try,
+.preview-modes {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.project-actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 0.77rem;
+}
+
+.project-try,
+.preview-modes button {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 0.37rem 0.6rem;
+  font-size: 0.76rem;
+}
+
+.project-try,
+.preview-modes button[aria-pressed="true"] {
+  color: var(--accent-foreground);
+  background: var(--accent);
+}
+
+.project-try:hover {
+  opacity: 0.85;
+}
+
+.project-browser {
+  height: min(80dvh, clamp(490px, 64dvh, 555px));
+  overscroll-behavior: contain;
+}
+
+.overlay-backdrop:has(.project-browser) {
+  z-index: 60;
+}
+
+.project-browser .split-detail,
+.project-preview {
+  min-width: 0;
+}
+
+.project-browser .split-detail p,
+.project-browser .link-row {
+  font-size: 0.82rem;
+}
+
+.project-browser .split-detail .project-stats {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.preview-modes {
+  margin-bottom: 0.55rem;
+}
+
+.preview-modes button[aria-pressed="false"] {
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.preview-modes button:hover {
+  border-color: var(--text);
+}
+
+@media (max-width: 959px) {
+  .project-browser {
+    height: min(82dvh, 660px);
+  }
+
+  .project-browser .split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-browser .split-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.15rem;
+    scrollbar-width: thin;
+  }
+
+  .project-browser .split-list-item {
+    width: auto;
+    flex: none;
+    display: block;
+    border-color: var(--border);
+  }
+
+  .project-browser .split-list .hackathon-pill,
+  .project-browser .split-list .row-marker {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-try,
+  .preview-modes button {
+    min-height: 2.5rem;
+  }
+}
+
+.project-browser .split-detail > p:last-child {
+  color: color-mix(in srgb, var(--text) 84%, transparent);
+}
+
+@media (max-width: 400px) {
+  .project-browser .project-actions .hackathon-pill {
+    display: none;
+  }
 }

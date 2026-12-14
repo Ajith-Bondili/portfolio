@@ -1,4 +1,9 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
+import type { DemoName } from "../projects/ProjectDemo";
 import WindowShell from "./WindowShell";
+
+const ProjectDemo = lazy(() => import("../projects/ProjectDemo"));
 
 interface LinkItem {
   name: string;
@@ -7,6 +12,7 @@ interface LinkItem {
 
 interface ProjectItem {
   title: string;
+  demo?: DemoName;
   hackathon?: string;
   hackathonWon?: boolean;
   stats?: string;
@@ -44,15 +50,13 @@ export default function ProjectsWindow({
   onExpand,
   onClose,
 }: ProjectsWindowProps) {
-  const renderMedia = (src: string | undefined, videoSrc: string | undefined, alt: string, cls: string) => {
-    if (videoSrc) return (
-      <video autoPlay muted loop playsInline controls className={cls}>
-        <source src={videoSrc} type="video/mp4" />
-      </video>
-    );
-    if (src) return <img src={src} alt={alt} className={cls} />;
-    return null;
-  };
+  const projectList = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!expanded) return;
+    const row = projectList.current?.querySelector<HTMLButtonElement>('[aria-current="true"]');
+    row?.focus({ preventScroll: true });
+    row?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [expanded, activeIndex]);
 
   const activeProject = projects[activeIndex];
   const activeProjectMeta = activeProject.meta;
@@ -91,7 +95,7 @@ export default function ProjectsWindow({
       onExpand={!expanded ? onExpand : undefined}
       onClose={expanded ? onClose : undefined}
       className={className}
-      bodyClassName={expanded ? "expanded-body" : ""}
+      bodyClassName={expanded ? "expanded-body project-browser" : ""}
     >
       {!expanded ? (
         <div className="list-preview projects-compact-preview">
@@ -158,12 +162,34 @@ export default function ProjectsWindow({
               </div>
             ) : null}
             <p className="project-focus-summary">{activeProjectSummary}</p>
-            {activeProjectLinks.length > 0 ? renderLinks(activeProjectLinks) : null}
+            <div className="project-actions">
+              {activeProject.demo && (
+                <button
+                  className="project-try"
+                  type="button"
+                  onClick={() => onOpenItem?.(activeIndex)}
+                  aria-label={`Try ${activeProject.title}`}
+                >
+                  <Play size={11} fill="currentColor" /> try it
+                </button>
+              )}
+              {renderLinks(activeProjectLinks)}
+            </div>
           </article>
         </div>
       ) : (
         <div className="split-layout">
-          <aside className="split-list" aria-label="Projects list">
+          <aside
+            ref={projectList}
+            className="split-list"
+            aria-label="Projects list"
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+              event.preventDefault();
+              const direction = event.key === "ArrowRight" ? 1 : -1;
+              onSelectIndex((activeIndex + direction + projects.length) % projects.length);
+            }}
+          >
             {projects.map((project, index) => {
               const hasMeta = Boolean(project.meta);
 
@@ -171,6 +197,8 @@ export default function ProjectsWindow({
                 <button
                   type="button"
                   key={project.title}
+                  aria-current={index === activeIndex}
+                  tabIndex={index === activeIndex ? 0 : -1}
                   onClick={() => onSelectIndex(index)}
                   className={`split-list-item ${hasMeta ? "split-list-item-has-meta" : ""} ${index === activeIndex ? "split-list-item-active" : ""}`}
                 >
@@ -192,23 +220,54 @@ export default function ProjectsWindow({
             })}
           </aside>
 
-          <article className="split-detail">
-            <h3>
-              {activeProject.title}
-              {activeProject.hackathon ? (
-                <span className="hackathon-pill">[{activeProject.hackathonWon ? "🏆 " : ""}{activeProject.hackathon}]</span>
-              ) : null}
-            </h3>
+          <article className="split-detail" key={activeProject.title}>
+            <div className="project-actions">
+              <h3>
+                {activeProject.title}
+                {activeProject.hackathon && (
+                  <span className="hackathon-pill">[{activeProject.hackathonWon ? "🏆 " : ""}{activeProject.hackathon}]</span>
+                )}
+              </h3>
+              {renderLinks(activeProject.links)}
+            </div>
             {activeProject.stats ? (
               <p className="project-stats">{activeProject.stats}</p>
             ) : null}
             {activeProjectMeta ? <p className="muted-text">{activeProjectMeta}</p> : null}
-            {renderMedia(activeProject.image, activeProject.video, activeProject.title, "project-media-full")}
+            <ProjectPreview project={activeProject} />
             <p>{activeProject.description}</p>
-            {activeProject.links.length > 0 ? renderLinks(activeProject.links) : null}
           </article>
         </div>
       )}
     </WindowShell>
+  );
+}
+
+function ProjectPreview({ project }: { project: ProjectItem }) {
+  const [showMedia, setShowMedia] = useState(false);
+  const mediaLabel = project.video || project.image?.endsWith(".gif") ? "walkthrough" : "screenshot";
+
+  return (
+    <div className="project-preview">
+      {project.demo && (project.video || project.image) && (
+        <div className="preview-modes">
+          <button type="button" aria-pressed={!showMedia} onClick={() => setShowMedia(false)}>
+            try it
+          </button>
+          <button type="button" aria-pressed={showMedia} onClick={() => setShowMedia(true)}>
+            {mediaLabel}
+          </button>
+        </div>
+      )}
+      {project.demo && !showMedia ? (
+        <Suspense fallback={<div className="muted-hint">loading demo…</div>}>
+          <ProjectDemo name={project.demo} />
+        </Suspense>
+      ) : project.video ? (
+        <video src={project.video} autoPlay muted loop playsInline controls className="project-media-full" />
+      ) : project.image ? (
+        <img src={project.image} alt={project.title} className="project-media-full" />
+      ) : null}
+    </div>
   );
 }
