@@ -56,7 +56,6 @@ export default async function handler(req, res) {
 - school: university of waterloo, bachelor of computer science (2nd year co-op)
 - relevant courses: functional programming, object-oriented software dev, algorithms and design
 - location: waterloo, ON during school / originally from the states
-- email: ajith.bondili@uwaterloo.ca
 - portfolio: ajithbondili.com
 - github: github.com/Ajith-Bondili
 - linkedin: linkedin.com/in/ajith-bondili

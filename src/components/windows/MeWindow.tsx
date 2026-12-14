@@ -10,7 +10,6 @@ interface SchoolInfo {
 interface PersonalInfoModel {
   username: string;
   computerName: string;
-  email: string;
   aboutMe: string[];
   school?: SchoolInfo;
 }
@@ -58,13 +57,10 @@ export default function MeWindow({
             <p className="accent-line">
               {personalInfo.username}@{personalInfo.computerName}
             </p>
-            <p>{personalInfo.email}</p>
             <p>{timeLabel}</p>
             {visitorGreeting !== undefined && (
               <p className="muted-text">
-                {visitorGreeting
-                  ? `connecting from ${visitorGreeting}`
-                  : "connecting from somewhere on earth"}
+                you are connecting from {visitorGreeting || "somewhere on earth"}
               </p>
             )}
 

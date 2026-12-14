@@ -134,7 +134,7 @@ function App() {
         "build thoughtful ai products, level up as an engineer, and ship impactful systems with clean ux.",
       funfact:
         "i enjoy blending minimal design with technical depth and keyboard-first experiences.",
-      contact: `${personalInfo.email} | github: ${personalInfo.socialLinks.github} | linkedin: ${personalInfo.socialLinks.linkedin} | x: ${personalInfo.socialLinks.x}`,
+      contact: `github: ${personalInfo.socialLinks.github} | linkedin: ${personalInfo.socialLinks.linkedin} | x: ${personalInfo.socialLinks.x}`,
       help:
         "quick facts (type and enter):\n- about\n- experience\n- projects\n- skills\n- goals\n- funfact\n- contact\n\nslash:\n- /help\n- /theme\n- /clear\n\nanything else → i'll answer as me (chat).",
     } as const;

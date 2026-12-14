@@ -3,7 +3,6 @@ export const personalInfo = {
   // Basic Info
   username: "ajith", // Used in terminal display (username@computer)
   computerName: "portfolio", // Used in terminal display (username@computer)
-  email: "ajith.bondili@uwaterloo.ca",
 
   // Social Links
   socialLinks: {
